@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "useGulp": false,
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "nodeVersion": "24.19.0",
+    "sdksVersions": {},
+    "version": "1.24.2",
+    "libraryName": "image-hover-effect",
+    "libraryId": "2abfdd5b-d143-4c27-91e7-504b107d91b2",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "image-hover-effect",
+    "solutionShortDescription": "image-hover-effect description",
+    "skipFeatureDeployment": true,
+    "componentType": "extension",
+    "extensionType": "ApplicationCustomizer"
+  }
+}

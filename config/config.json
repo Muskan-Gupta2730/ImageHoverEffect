@@ -1,0 +1,18 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "image-hover-application-customizer": {
+      "components": [
+        {
+          "entrypoint": "./lib/extensions/imageHover/ImageHoverApplicationCustomizer.js",
+          "manifest": "./src/extensions/imageHover/ImageHoverApplicationCustomizer.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "ImageHoverApplicationCustomizerStrings": "lib/extensions/imageHover/loc/{locale}.js"
+  }
+}

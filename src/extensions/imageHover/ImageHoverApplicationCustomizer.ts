@@ -1,0 +1,50 @@
+import { BaseApplicationCustomizer } from '@microsoft/sp-application-base';
+
+export interface IImageHoverApplicationCustomizerProperties {
+  hoverEffect: boolean;
+}
+
+// Built-in Image web part in VIEW mode (the box around the image)
+const IMAGE_BOX: string = '[data-automation-id="imageRead"] figure';
+
+export default class ImageHoverApplicationCustomizer
+  extends BaseApplicationCustomizer<IImageHoverApplicationCustomizerProperties> {
+
+  public onInit(): Promise<void> {
+    // OFF switch: set "hoverEffect": false in Tenant Wide Extensions
+    if (this.properties.hoverEffect === false) {
+      return Promise.resolve();
+    }
+
+    // Don't add the style twice
+    const styleId: string = 'imagehover-style';
+    if (document.getElementById(styleId)) {
+      return Promise.resolve();
+    }
+
+    const style: HTMLStyleElement = document.createElement('style');
+    style.id = styleId;
+    style.textContent = `
+      /* Rounded corners so the shadow matches the card shape */
+      ${IMAGE_BOX} {
+        border-radius: 16px;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      /* On hover: lift slightly + soft purple-tinted shadow */
+      ${IMAGE_BOX}:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 28px rgba(18, 0, 82, 0.15);
+      }
+
+      /* Respect users who turn off animations */
+      @media (prefers-reduced-motion: reduce) {
+        ${IMAGE_BOX} { transition: none; }
+        ${IMAGE_BOX}:hover { transform: none; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    return Promise.resolve();
+  }
+}

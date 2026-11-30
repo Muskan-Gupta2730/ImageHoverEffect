@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/spfx-serve.schema.json",
+  "port": 4321,
+  "https": true,
+  "serveConfigurations": {
+    "default": {
+      "pageUrl": "https://sirva365.sharepoint.com/sites/SirvaHumanResourcesIntranet_DEV/SitePages/Home.aspx",
+      "customActions": {
+        "632516ed-bdac-444f-b72f-70c697502295": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {
+            "hoverEffect": true
+          }
+        }
+      }
+    },
+    "imageHover": {
+      "pageUrl": "https://sirva365.sharepoint.com/sites/SirvaHumanResourcesIntranet_DEV/SitePages/Home.aspx",
+      "customActions": {
+        "632516ed-bdac-444f-b72f-70c697502295": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {
+            "hoverEffect": true
+          }
+        }
+      }
+    }
+  }
+}
