@@ -4,8 +4,13 @@ export interface IImageHoverApplicationCustomizerProperties {
   hoverEffect: boolean;
 }
 
-// Built-in Image web part in VIEW mode (the box around the image)
-const IMAGE_BOX: string = '[data-automation-id="imageRead"] figure';
+// Only images stored in this Site Assets folder get the hover effect
+const HOVER_FOLDER: string = '/SiteAssets/HoverCards/';
+
+// The box around an Image web part image (view mode) that comes from HOVER_FOLDER
+// The "i" makes the match ignore upper/lower case
+const IMAGE_BOX: string =
+  `[data-automation-id="imageRead"] figure:has(img[data-sp-originalimgsrc*="${HOVER_FOLDER}" i])`;
 
 export default class ImageHoverApplicationCustomizer
   extends BaseApplicationCustomizer<IImageHoverApplicationCustomizerProperties> {
