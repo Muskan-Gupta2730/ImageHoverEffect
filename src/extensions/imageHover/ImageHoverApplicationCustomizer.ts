@@ -47,6 +47,29 @@ export default class ImageHoverApplicationCustomizer
         ${IMAGE_BOX} { transition: none; }
         ${IMAGE_BOX}:hover { transform: none; }
       }
+
+      /* Hide SharePoint's default link shadow overlay on linked images */
+      ${IMAGE_BOX} a::before,
+      ${IMAGE_BOX} a::after {
+        display: none !important;
+      }
+
+      /* Hide the top-right link icon button that appears when an image has a link */
+      ${IMAGE_BOX} a > button,
+      ${IMAGE_BOX} a > [role="button"],
+      ${IMAGE_BOX} a > div[class*="linkIcon"],
+      ${IMAGE_BOX} a > span[class*="linkIcon"],
+      ${IMAGE_BOX} a > div[class*="overlay"],
+      ${IMAGE_BOX} a > div[class*="shadow"],
+      ${IMAGE_BOX} a > div[class*="gradient"] {
+        display: none !important;
+      }
+
+      /* Neutralise any inline gradient/shadow applied directly to the anchor wrapper */
+      ${IMAGE_BOX} a {
+        background: none !important;
+        box-shadow: none !important;
+      }
     `;
     document.head.appendChild(style);
 
